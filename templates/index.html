@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SiteChecker Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 SiteChecker</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/logs">Logs</a>
+                <a href="/settings">Settings</a>
+            </nav>
+        </header>
+
+        <section class="dashboard">
+            <h2>📊 Dashboard</h2>
+            <div class="stats">
+                <p><strong>Total Checked:</strong> {{ total_checked }}</p>
+                <p><strong>Up:</strong> {{ up_count }}</p>
+                <p><strong>Down:</strong> {{ down_count }}</p>
+                <p><strong>Avg Latency:</strong> {{ avg_latency }} ms</p>
+            </div>
+
+            <form method="POST" action="/">
+                <input type="email" name="sender_email" placeholder="Your Email" required>
+                <input type="password" name="sender_password" placeholder="Email Password" required>
+                <input type="email" name="receiver_email" placeholder="Receiver Email" required>
+                <textarea name="urls" placeholder="Enter URLs separated by commas" rows="2" required></textarea>
+                <button type="submit">✅ Check Sites</button>
+            </form>
+        </section>
+
+        <section class="results">
+            <h2>📈 Website Status & Latency</h2>
+
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Website URL</th>
+                        <th>Status</th>
+                        <th>Latency (ms)</th>
+                        <th>Checked At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in results %}
+                    <tr class="{{ 'up' if result.status.lower().startswith('up') else 'down' }}">
+                        <td>{{ result.url }}</td>
+                        <td>
+                            {% if result.status.lower().startswith('up') %}
+                                <span class="status-badge up">✅ UP</span>
+                            {% else %}
+                                <span class="status-badge down">❌ DOWN</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ result.latency }}</td>
+                        <td>{{ result.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

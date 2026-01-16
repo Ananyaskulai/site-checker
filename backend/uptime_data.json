@@ -1,0 +1,14 @@
+[
+    {
+        "url": "https://google.com",
+        "status": "Up",
+        "latency": 259.26,
+        "timestamp": "2025-07-21 17:02:17"
+    },
+    {
+        "url": "https://notexisting.com",
+        "status": "Down",
+        "latency": 0,
+        "timestamp": "2025-07-21 17:02:31"
+    }
+]
